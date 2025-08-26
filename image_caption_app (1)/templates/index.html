@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Image Caption Generator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body
+    class="min-h-screen bg-gradient-to-br from-blue-100 to-purple-200 flex flex-col items-center justify-center font-sans"
+  >
+    <div class="w-full max-w-md bg-white rounded-xl shadow-lg p-8 mt-8">
+      <h1 class="text-3xl font-bold mb-6 text-center text-purple-700">
+        Upload an Image
+      </h1>
+      <form
+        method="post"
+        enctype="multipart/form-data"
+        class="flex flex-col gap-4"
+        id="uploadForm"
+      >
+        <input
+          type="file"
+          name="file"
+          accept="image/*"
+          required
+          class="file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-purple-50 file:text-purple-700 hover:file:bg-purple-100 border border-gray-300 rounded-lg p-2"
+          id="fileInput"
+        />
+        <div
+          id="imagePreviewContainer"
+          class="hidden flex flex-col items-center mt-4"
+        >
+          <img
+            id="imagePreview"
+            src="#"
+            alt="Image Preview"
+            class="max-h-64 rounded-lg border border-gray-200 shadow mb-2"
+          />
+        </div>
+        <input
+          type="submit"
+          value="Generate Caption"
+          class="bg-purple-600 hover:bg-purple-700 text-white font-semibold py-2 rounded-lg transition-colors duration-200 cursor-pointer"
+        />
+      </form>
+    </div>
+    <script>
+      const fileInput = document.getElementById("fileInput");
+      const imagePreview = document.getElementById("imagePreview");
+      const imagePreviewContainer = document.getElementById(
+        "imagePreviewContainer"
+      );
+      fileInput.addEventListener("change", function (event) {
+        const file = event.target.files[0];
+        if (file && file.type.startsWith("image/")) {
+          const reader = new FileReader();
+          reader.onload = function (e) {
+            imagePreview.src = e.target.result;
+            imagePreviewContainer.classList.remove("hidden");
+          };
+          reader.readAsDataURL(file);
+        } else {
+          imagePreview.src = "#";
+          imagePreviewContainer.classList.add("hidden");
+        }
+      });
+    </script>
+  </body>
+</html>
